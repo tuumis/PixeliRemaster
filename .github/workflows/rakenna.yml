@@ -98,7 +98,8 @@ jobs:
       - name: PyTorch- ja kuvatesti
         shell: pwsh
         run: |
-          python -m pip install --disable-pip-version-check -q numpy==2.2.6 pillow pillow-heif torch torchvision --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
+          # sama PyTorch, jonka ohjelma asentaa (cu128-paketeista viimeinen on 2.11)
+          python -m pip install --disable-pip-version-check -q numpy==2.2.6 pillow pillow-heif torch==2.11.0 torchvision --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
           python -m pip install --disable-pip-version-check -q facexlib opencv-python-headless
           if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) { choco install ffmpeg -y --no-progress }
           # määrittelemättömät nimet (esim. näytönohjainta vaativissa poluissa, joita testit eivät aja)
