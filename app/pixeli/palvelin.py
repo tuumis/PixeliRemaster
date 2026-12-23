@@ -195,6 +195,9 @@ class Sovellus:
             if ik is not None and hasattr(ik, "lopeta"):
                 threading.Thread(target=ik.lopeta, daemon=True).start()
             return {}
+        if polku == "linkki_leikepoyta":       # vain linkki palautetaan, ei muuta leikepöydän sisältöä
+            from . import lataus
+            return {"url": lataus.linkki_tekstista(lataus.leikepoydan_teksti())}
         if polku == "linkki_tiedot":
             from . import lataus
             try:

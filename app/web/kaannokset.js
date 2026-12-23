@@ -1,6 +1,9 @@
 /* PixeliRemaster – käyttöliittymän tekstit (suomi / englanti) */
 window.KAANNOKSET = {
 fi: {
+  "linkki.ei_leikepoydalla": "Leikepöydällä ei ole linkkiä. Kopioi ensin videon osoite selaimesta.",
+  "linkki.liita_vihje": "Liitä linkki leikepöydältä ja hae videon tiedot",
+  "linkki.liita": "Liitä",
   "jono.yhteenveto_ajastettu1": "1 tiedosto alkaa klo {a}",
   "jono.yhteenveto_ajastettu": "{n} tiedostoa alkaa klo {a}",
   "jono.yhteenveto_aika": ", jäljellä noin <strong>{aika}</strong>",
@@ -517,6 +520,9 @@ fi: {
   "kesto.alle_min": "alle minuutin"
 },
 en: {
+  "linkki.ei_leikepoydalla": "There is no link on the clipboard. Copy the video's address from your browser first.",
+  "linkki.liita_vihje": "Paste the link from the clipboard and get the video's details",
+  "linkki.liita": "Paste",
   "jono.yhteenveto_ajastettu1": "1 file starts at {a}",
   "jono.yhteenveto_ajastettu": "{n} files start at {a}",
   "jono.yhteenveto_aika": ", about <strong>{aika}</strong> left",

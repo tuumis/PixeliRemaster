@@ -1,3 +1,6 @@
+**Uutta 1.15.1:** Lisää video linkistä -ikkunassa on Liitä-nappi: se ottaa linkin leikepöydältä ja hakee videon tiedot heti.
+**New in 1.15.1:** The Add video from link window has a Paste button: it takes the link from the clipboard and gets the video's details right away.
+
 **Uutta 1.15.0:** Uudistettu käyttöliittymä. Säädöt ovat välilehdillä (Kuva, Ääni ja teksti, Tallennus), Käsittele-painike ja arvioitu kesto pysyvät aina näkyvissä, ja aikajana on videon omista kuvista tehty filminauha. Asetukset on jaettu ryhmiin.
 **New in 1.15.0:** Redesigned interface. Controls are in tabs (Picture, Audio and text, Saving), the Process button and estimated time always stay visible, and the timeline is a filmstrip made from the video's own frames. Settings are divided into groups.
 

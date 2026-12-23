@@ -225,6 +225,47 @@ class LatausVirhe(RuntimeError):
         self.avain, self.tieto = avain, tieto
 
 
+def linkki_tekstista(teksti):
+    """Ensimmäinen verkko-osoite tekstistä (esim. jaettu viesti, jossa on linkki), muuten ""."""
+    teksti = str(teksti or "")[:20000]
+    r = re.search(r"https?://[^\s<>\"']+", teksti, re.I)
+    if r:
+        return r.group(0).rstrip(".,;)]")
+    r = re.match(r"\s*((?:www\.|m\.)?[\w-]+(?:\.[\w-]+)+/[^\s<>\"']+)\s*$", teksti)      # osoite ilman https://-alkua
+    return "https://" + r.group(1) if r else ""
+
+
+def leikepoydan_teksti():
+    """Windowsin leikepöydän teksti, tai "" jos siinä ei ole tekstiä."""
+    if os.name != "nt":
+        return ""
+    import ctypes
+    from ctypes import wintypes as w
+    u, k = ctypes.WinDLL("user32"), ctypes.WinDLL("kernel32")
+    u.OpenClipboard.argtypes, u.OpenClipboard.restype = [w.HWND], w.BOOL
+    u.GetClipboardData.argtypes, u.GetClipboardData.restype = [w.UINT], w.HANDLE
+    k.GlobalLock.argtypes, k.GlobalLock.restype = [w.HGLOBAL], w.LPVOID
+    k.GlobalUnlock.argtypes = [w.HGLOBAL]
+    k.GlobalSize.argtypes, k.GlobalSize.restype = [w.HGLOBAL], ctypes.c_size_t
+    for _ in range(10):                    # toinen ohjelma voi pitää leikepöytää hetken varattuna
+        if u.OpenClipboard(None):
+            break
+        time.sleep(0.03)
+    else:
+        return ""
+    try:
+        h = u.GetClipboardData(13)         # CF_UNICODETEXT
+        p = k.GlobalLock(h) if h else None
+        if not p:
+            return ""
+        try:
+            return ctypes.string_at(p, k.GlobalSize(h)).decode("utf-16-le", "ignore").split("\0", 1)[0]
+        finally:
+            k.GlobalUnlock(h)
+    finally:
+        u.CloseClipboard()
+
+
 def tiedot(url, aikaraja=120):
     """Videon tiedot ennen latausta: nimi, kesto, paras laatu ja saatavilla olevat tekstitykset."""
     url = str(url or "").strip()

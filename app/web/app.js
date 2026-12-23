@@ -1185,6 +1185,13 @@ async function haeLinkki() {
   L.vaihe = "tiedot";
   piirraLinkki();
 }
+async function liitaLinkki() {
+  const r = await api("linkki_leikepoyta").catch(() => ({}));
+  if (!$("#linkki").open) return;
+  if (!r.url) { ilmoita(t("linkki.ei_leikepoydalla")); $("#linkki-osoite").focus(); return; }
+  $("#linkki-osoite").value = r.url;
+  haeLinkki();
+}
 function avaaLinkki() {
   linkkiTila = {};
   $("#linkki-osoite").value = "";
@@ -1449,6 +1456,7 @@ function kytkeAsetukset() {
   $("#lisaa-levy").addEventListener("click", avaaLevy);
   $("#lisaa-linkki").addEventListener("click", avaaLinkki);
   $("#linkki-hae").addEventListener("click", haeLinkki);
+  $("#linkki-liita").addEventListener("click", liitaLinkki);
   $("#linkki-osoite").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); haeLinkki(); } });
   $("#linkki-osoite").addEventListener("paste", () => setTimeout(haeLinkki, 0));
   $("#linkki-heti").addEventListener("click", () => aloitaLinkki(true));

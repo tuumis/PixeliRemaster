@@ -366,6 +366,20 @@ def main():
         sivu.wait_for_timeout(100)
         vaadi(kutsut and abs(kutsut[0]["aika"] - 3039) < 40, f"filminauhan napsautus: {kutsut}")
 
+        # Liitä-nappi täyttää linkin ja hakee tiedot; ilman linkkiä kerrotaan, mitä tehdä
+        avaa(tilat()["odottaa"], "fi", (1273, 789))
+        nyt["vastaukset"] = {"linkki_leikepoyta": {"url": "https://example.com/v"}}
+        sivu.click("#lisaa-linkki")
+        sivu.click("#linkki-liita")
+        sivu.wait_for_timeout(150)
+        vaadi(sivu.input_value("#linkki-osoite") == "https://example.com/v" and sivu.locator(".linkki-nimi").count() == 1
+              and sivu.locator("#linkki-heti").is_enabled(), "Liitä-nappi ei hae linkin tietoja")
+        nyt["vastaukset"] = {"linkki_leikepoyta": {"url": ""}}
+        sivu.click("#linkki-liita")
+        sivu.wait_for_timeout(100)
+        vaadi("Leikepöydällä" in sivu.inner_text("#ilmoitus"), "tyhjästä leikepöydästä ei kerrota")
+        sivu.evaluate("document.querySelector('#linkki').close()")
+
         # ilmoitus näkyy myös avoimen valintaikkunan päällä (taso luetaan kuvasta: ikkunan alle jäävä ei muuta sitä)
         sivu.evaluate("avaaAsetukset()")
         sivu.wait_for_timeout(100)

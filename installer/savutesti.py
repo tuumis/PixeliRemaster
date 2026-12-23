@@ -273,6 +273,15 @@ try:
     raise AssertionError("ei_linkki")
 except _la.LatausVirhe as _e:
     assert _e.avain == "ei_linkki"
+for _lt, _lo in (("katso tämä https://youtu.be/abc?t=5.", "https://youtu.be/abc?t=5"), ("www.youtube.com/watch?v=x", "https://www.youtube.com/watch?v=x"),
+               ("salasana123", ""), ("", ""), ("ks. sivu 5/6 loput", "")):
+    assert _la.linkki_tekstista(_lt) == _lo, (_lt, _la.linkki_tekstista(_lt))
+if os.name == "nt":                     # oikea leikepöytä (Liitä-nappi)
+    import subprocess as _sp
+    _sp.run(["powershell", "-NoProfile", "-Command", "Set-Clipboard 'ääkköset https://example.com/video'"], check=True)
+    _lp = _la.leikepoydan_teksti()
+    assert _la.linkki_tekstista(_lp) == "https://example.com/video" and _lp.startswith("ääkköset"), repr(_lp)
+    print("leikepöytä OK")
 print("lataus OK")
 
 # ajastus: yön yli menevä ikkuna, pelkkä alkuaika, virheelliset arvot
