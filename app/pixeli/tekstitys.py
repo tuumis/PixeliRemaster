@@ -216,7 +216,14 @@ def varmista_ocr():
 KIELET = {"fin": "fi", "swe": "sv", "eng": "en", "nor": "nb", "nob": "nb", "dan": "da", "ger": "de", "deu": "de",
           "fre": "fr", "fra": "fr", "spa": "es", "ita": "it", "dut": "nl", "nld": "nl", "por": "pt", "pol": "pl",
           "est": "et", "rus": "ru", "hun": "hu", "cze": "cs", "ces": "cs", "gre": "el", "ell": "el", "tur": "tr",
-          "ice": "is", "isl": "is"}
+          "ice": "is", "isl": "is", "hrv": "hr", "slv": "sl", "slo": "sk", "slk": "sk", "rum": "ro", "ron": "ro",
+          "bul": "bg", "srp": "sr", "ukr": "uk", "jpn": "ja", "kor": "ko", "chi": "zh", "zho": "zh", "ara": "ar"}
+# näitä ei voi lukea toisen kielen tunnistimella (eri kirjaimisto)
+EI_LATINALAISET = {"rus", "gre", "ell", "bul", "srp", "ukr", "jpn", "kor", "chi", "zho", "ara", "heb", "tha", "hin", "per", "fas"}
+
+
+class EiKielta(RuntimeError):
+    """Windowsissa ei ole raidan kielelle sopivaa tekstintunnistusta."""
 
 
 class Tunnistin:
@@ -233,6 +240,8 @@ class Tunnistin:
                     break
             except Exception:  # noqa: BLE001
                 pass
+        if self.moottori is None and (kieli or "").lower() in EI_LATINALAISET:
+            raise EiKielta(kieli)
         if self.moottori is None:          # Windowsin käyttäjän kielet
             self.moottori = OcrEngine.try_create_from_user_profile_languages()
             self.kieli = self.moottori.recognizer_language.language_tag if self.moottori else None

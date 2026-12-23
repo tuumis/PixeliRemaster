@@ -51,11 +51,27 @@ jobs:
           path: levy/testilevy
           retention-days: 3
 
+  # Käyttöliittymä oikeassa selaimessa: ylivuodot, leikkautuvat tekstit, vieritys ja käyttö eri ikkunako'oissa
+  ulkoasu:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Ulkoasutesti
+        run: |
+          pip install -q playwright pillow
+          python installer/ulkoasutesti.py ulkoasu
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: ulkoasu
+          path: ulkoasu
+          retention-days: 7
+
   windows:
     runs-on: windows-latest
-    needs: testilevy
+    needs: [testilevy, ulkoasu]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Kokoa Python-ympäristö ja sovellus
         shell: pwsh
@@ -69,7 +85,7 @@ jobs:
 
       # PyTorch-polku (prosessorilla) ja kuvien käsittely Windowsissa; erillinen Python,
       # joten asennuspakettiin ei tule mitään ylimääräistä
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 

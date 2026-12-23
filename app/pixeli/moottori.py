@@ -24,7 +24,7 @@ import numpy as np
 
 from . import kuva
 
-VERSIO = "1.14.4"
+VERSIO = "1.15.0"
 SOVELLUS = Path(__file__).resolve().parent.parent          # app-kansio
 MALLIT = SOVELLUS / "mallit"
 
@@ -1300,6 +1300,30 @@ def koe_tunniste(geo):
     return hashlib.sha1(json.dumps([geo["rajaus"], geo["ow"], geo["oh"], VERSIO]).encode()).hexdigest()[:8]
 
 
+FILMIN_KORKEUS = 72
+
+
+def filminauha(naytteet, geo, polku):
+    """Mittauskuvat vierekkäin pieninä (aikajanan filminauha). Kuvasuhde on lopputuloksen, joten
+    anamorfinen DVD-kuva ei näy litistyneenä."""
+    h = FILMIN_KORKEUS
+    w = max(24, int(round(h * geo["ow"] / geo["oh"])))
+
+    def pienenna(k):
+        a = k.astype(np.float32)
+        for akseli, koko in ((0, h), (1, w)):
+            n_ = a.shape[akseli]
+            if n_ < koko:
+                a = np.take(a, np.arange(koko) * n_ // koko, axis=akseli)
+                continue
+            rajat = np.arange(koko) * n_ // koko
+            osuudet = np.diff(np.append(rajat, n_)).astype(np.float32)
+            a = np.add.reduceat(a, rajat, axis=akseli) / osuudet.reshape((-1, 1, 1) if akseli == 0 else (1, -1, 1))
+        return np.clip(a + 0.5, 0, 255).astype(np.uint8)
+    tallenna_png(polku, np.concatenate([pienenna(k) for _, k in naytteet], axis=1))
+    return {"w": w, "h": h, "ajat": [round(float(t), 2) for t, _ in naytteet]}
+
+
 def mittaa_tiedosto(src, an, geo, wd):
     """Lähteen laadun mittaus ja siihen sovitetut säädöt (välimuistissa esikatselun kansiossa).
     Mitataan 16 kuvaa koko videon matkalta (mediaani), tunnistetaan piirretty ja laadun vaihtelu
@@ -1327,6 +1351,10 @@ def mittaa_tiedosto(src, an, geo, wd):
          "piirretty": mittaus.piirretty([k for _, k in naytteet]),
          "vaikein": round(vaikein_t, 2),
          "kohdat": [round(kesto * f, 2) for f in KOE_KOHDAT] + [round(vaikein_t, 2)]}
+    try:
+        d["filmi"] = filminauha(naytteet, geo, kd / "filmi.png")
+    except Exception:  # noqa: BLE001
+        loki(f"Filminauha epäonnistui: {traceback.format_exc()}")      # aikajana toimii ilmankin
     kirjoita_json(kd / "mittaus.json", d)
     return d
 
@@ -1382,7 +1410,8 @@ def koekuvat(src, an, geo, wd, L, edistys=None, peruuta=None):
         raise RuntimeError("esikatselu_epaonnistui")
     tiedot = {"tunniste": tun, "nopeus": nopeus, "puuttuvat": puuttuvat, "aika": time.time(), "mittaus": mt["mittaus"],
               "kuvaus": mt["kuvaus"], "oletukset": ol, "vaihtelee": mt.get("vaihtelee", False),
-              "piirretty": mt.get("piirretty", False), "kohdat": kohtatiedot(src, an, geo, kd)}
+              "piirretty": mt.get("piirretty", False), "kohdat": kohtatiedot(src, an, geo, kd),
+              "filmi": mt.get("filmi")}
     kirjoita_json(kd / "koe.json", tiedot)
     return tiedot
 
@@ -1520,13 +1549,39 @@ def kalibroi_aika(n, kuvia, kuvat_s, teho, ennuste, loppu_s, kesto_s):
 KASITTELY_VERSIO = 2        # vaihdetaan vain, jos osien laskenta muuttuu (muuten keskeneräinen jatkuu päivityksen yli)
 
 
+def _windowsin_kieli():
+    """Windowsin käyttöliittymän kieli kaksikirjaimisena (esim. "fi")."""
+    try:
+        if os.name == "nt":
+            import ctypes
+            import locale
+            nimi = locale.windows_locale.get(ctypes.windll.kernel32.GetUserDefaultUILanguage(), "")
+        else:
+            nimi = os.environ.get("LANG", "")
+        return nimi.split("_")[0].split("-")[0].lower()
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+def omat_kielet():
+    """Kielet, joiden DVD-tekstitykset muunnetaan oletuksena tekstiksi: Windowsin kieli ja englanti
+    (suomalaisessa koneessa myös ruotsi). Levyllä voi olla yli 20 kieltä, ja kaikkien tunnistus kestää kauan."""
+    from .tekstitys import KIELET
+    omat = {"en", _windowsin_kieli()} | ({"sv"} if _windowsin_kieli() == "fi" else set())
+    return sorted(k for k, v in KIELET.items() if v in omat)
+
+
 def dvd_tekstiraidat(an, valinta):
-    """Tekstiksi muunnettavat raidat: valitut (tai kaikki) DVD:n kuvatekstitykset."""
+    """Tekstiksi muunnettavat raidat: DVD:n kuvatekstitykset omilla kielillä tai (ocr = "kaikki") kaikki."""
     if valinta.get("ocr") is False or os.environ.get("PIXELI_OCR") == "pois":
         return []
     valitut = valinta.get("tekstit")
-    return [r for r in an.get("tekstiraidat") or []
-            if r.get("koodekki") == "dvd_subtitle" and (valitut is None or r["i"] in valitut)]
+    raidat = [r for r in an.get("tekstiraidat") or []
+              if r.get("koodekki") == "dvd_subtitle" and (valitut is None or r["i"] in valitut)]
+    if valinta.get("ocr") == "kaikki":
+        return raidat
+    omat = omat_kielet()
+    return [r for r in raidat if (r.get("kieli") or "und") in ("und", *omat)] or raidat[:1]
 
 
 KIELTEN_NIMET = {"fin": "Suomi", "swe": "Svenska", "eng": "English", "nor": "Norsk", "dan": "Dansk",
@@ -1561,7 +1616,11 @@ class _OcrTyo:
 
                     def ed(f, j=j):
                         self.edistys = (j + f) / len(self.raidat)
-                    _, n = tekstitys.tee_srt(src, r["i"], r.get("kieli"), tmp, ed, peruuta)
+                    try:
+                        _, n = tekstitys.tee_srt(src, r["i"], r.get("kieli"), tmp, ed, peruuta)
+                    except tekstitys.EiKielta:     # muut raidat tunnistetaan silti
+                        loki(f"Tekstitys {r['i']} ({r.get('kieli')}): Windowsissa ei ole tämän kielen tunnistinta")
+                        continue
                     tmp.replace(kohde)
                     loki(f"Tekstitys {r['i']} ({r.get('kieli')}): {n} tekstiä tunnistettu")
                 kieli = r.get("kieli") or "und"

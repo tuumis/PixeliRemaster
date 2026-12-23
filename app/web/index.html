@@ -10,112 +10,156 @@
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="ik-asetukset" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="ik-tiedosto" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M12 11v6M9 14h6"/></symbol>
+  <symbol id="ik-kansio" viewBox="0 0 24 24"><path d="M3 6h6l2 2.5h10V19H3z"/></symbol>
+  <symbol id="ik-levy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.6"/><path d="M12 6a6 6 0 0 1 6 6"/></symbol>
+  <symbol id="ik-linkki" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.300l-1 1"/><path d="M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1"/></symbol>
+  <symbol id="ik-roskat" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6.500 7l1 13h9l1-13M10 11v5.500M14 11v5.500"/></symbol>
+  <symbol id="ik-toista" viewBox="0 0 24 24"><path d="M7 4.500v15l12-7.500z"/></symbol>
+  <symbol id="ik-kello" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></symbol>
+  <symbol id="ik-varoitus" viewBox="0 0 24 24"><path d="M12 4 2.500 20h19z"/><path d="M12 10v4.500M12 17v.500"/></symbol>
+  <symbol id="ik-valmis" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+</defs></svg>
+
 <header class="ylapalkki">
-  <div class="merkki"><img src="/web/pixeli-28.svg" alt="" width="28" height="28"><span>PixeliRemaster</span></div>
+  <div class="merkki"><img src="/web/pixeli-28.svg" alt="" width="24" height="24"><span>PixeliRemaster</span></div>
   <div class="ylapalkki-oikea">
     <button class="painike pieni paivitys-nappi" id="paivitys-nappi" hidden></button>
-    <button class="painike haamu" id="asetukset-nappi" data-t="asetukset.avaa"></button>
+    <button class="painike haamu ikonilla" id="asetukset-nappi"><svg class="ik" aria-hidden="true"><use href="#ik-asetukset"/></svg><span data-t="asetukset.avaa"></span></button>
   </div>
 </header>
 
 <!-- Ensimmäinen käynnistys -->
-<main id="asennus" class="asennus" hidden>
+<main id="asennus" class="asennus vierii" hidden>
   <div class="asennus-sisalto">
     <h1 data-t="asennus.otsikko"></h1>
     <p class="johdanto" data-t="asennus.johdanto"></p>
     <ol class="vaiheet" id="asennus-vaiheet"></ol>
     <div id="asennus-viesti" class="viesti" hidden></div>
     <div class="toiminnot">
-      <button class="painike ensisijainen" id="asennus-aloita"></button>
+      <button class="painike ensisijainen iso" id="asennus-aloita"></button>
       <button class="painike haamu" id="asennus-loki" data-t="yleinen.avaa_loki"></button>
     </div>
   </div>
 </main>
 
-<!-- Pääikkuna -->
+<!-- Pääikkuna: jono | katselu | säätöpaneeli, alla jonon ohjaus -->
 <div id="paa" class="paa" hidden>
   <aside class="jono" aria-labelledby="jono-otsikko">
-    <div class="jono-otsikko"><h2 id="jono-otsikko" data-t="jono.otsikko"></h2>
-      <button class="painike pieni haamu" id="tyhjenna" data-t="jono.tyhjenna" hidden></button></div>
-    <ul id="jono-lista" class="jono-lista"></ul>
-    <div class="jono-ala">
-      <div class="lisaa-rivi"><button class="painike toissijainen" id="lisaa" data-t="jono.lisaa"></button>
-        <button class="painike toissijainen" id="lisaa-kansio" data-t="jono.lisaa_kansio"></button>
-        <button class="painike toissijainen" id="lisaa-levy" data-t="jono.lisaa_levy"></button>
-        <button class="painike toissijainen" id="lisaa-linkki" data-t="jono.lisaa_linkki"></button></div>
-      <p class="vihje" id="pudota-vihje" data-t="jono.pudota_vihje"></p>
+    <div class="jono-ylaosa">
+      <div class="jono-otsikko"><h2 id="jono-otsikko" data-t="jono.otsikko"></h2>
+        <button class="linkki" id="tyhjenna" data-t="jono.tyhjenna" hidden></button></div>
+      <div class="lisaa-rivi">
+        <button class="lisaa-nappi" id="lisaa" data-t-title="jono.lisaa_vihje"><svg class="ik" aria-hidden="true"><use href="#ik-tiedosto"/></svg><span data-t="jono.lisaa"></span></button>
+        <button class="lisaa-nappi" id="lisaa-kansio" data-t-title="jono.lisaa_kansio_vihje"><svg class="ik" aria-hidden="true"><use href="#ik-kansio"/></svg><span data-t="jono.lisaa_kansio"></span></button>
+        <button class="lisaa-nappi" id="lisaa-levy" data-t-title="jono.lisaa_levy_vihje"><svg class="ik" aria-hidden="true"><use href="#ik-levy"/></svg><span data-t="jono.lisaa_levy"></span></button>
+        <button class="lisaa-nappi" id="lisaa-linkki" data-t-title="jono.lisaa_linkki_vihje"><svg class="ik" aria-hidden="true"><use href="#ik-linkki"/></svg><span data-t="jono.lisaa_linkki"></span></button>
+      </div>
     </div>
+    <ul id="jono-lista" class="jono-lista vierii"></ul>
+    <p class="jono-vihje" id="pudota-vihje" data-t="jono.pudota_vihje"></p>
   </aside>
 
-  <section class="tyo" id="tyo" aria-live="polite"></section>
+  <section class="tyo" id="tyo">
+    <div id="tyhja-nakyma" class="tyhja vierii" hidden></div>
+    <div id="tyotila" class="tyotila" hidden>
+      <header id="tyo-otsikko" class="tyo-otsikko"></header>
+      <div id="tyo-tila" class="tyo-tila"></div>
+      <div class="kuva-alue"><div id="vertailu" class="vertailu"></div><div class="lataa-huntu"></div></div>
+      <div id="tyo-ohjaimet" class="tyo-ohjaimet"></div>
+      <aside id="paneeli" class="paneeli"></aside>
+    </div>
+  </section>
 
   <footer class="alapalkki">
     <div id="jono-yhteenveto" class="yhteenveto"></div>
     <label class="teho" id="teho-rivi"><span data-t="teho.otsikko"></span>
       <select id="teho"><option value="taysi" data-t="teho.taysi"></option><option value="tasapaino" data-t="teho.tasapaino"></option><option value="hiljainen" data-t="teho.hiljainen"></option></select></label>
+    <button class="painike pieni haamu ikonilla" type="button" id="ajastus-nappi"><svg class="ik" aria-hidden="true"><use href="#ik-kello"/></svg><span id="ajastus-teksti"></span></button>
     <label class="valinta"><input type="checkbox" id="sammuta"><span data-t="jono.sammuta"></span></label>
-    <button class="painike pieni haamu" type="button" id="ajastus-nappi"></button>
-    <button class="painike ensisijainen" id="jono-nappi"></button>
+    <button class="painike toissijainen" id="jono-nappi"></button>
   </footer>
 </div>
 
 <div id="pudotus" class="pudotus" hidden><div><strong data-t="pudotus.otsikko"></strong><span data-t="pudotus.teksti"></span></div></div>
 
-<dialog id="asetukset" class="dialogi">
+<dialog id="asetukset" class="dialogi asetusikkuna">
   <form method="dialog" class="dialogi-sisalto">
     <h2 data-t="asetukset.otsikko"></h2>
-    <fieldset>
-      <legend data-t="asetukset.kohde"></legend>
-      <p class="selite" data-t="asetukset.kohde_selite"></p>
-      <div class="vaihtoehdot" id="kohde-vaihtoehdot"></div>
-    </fieldset>
-    <fieldset>
-      <legend data-t="asetukset.tallennus"></legend>
-      <label class="radio"><input type="radio" name="tallennus" value="viereen"><span data-t="asetukset.tallennus_viereen"></span></label>
-      <label class="radio"><input type="radio" name="tallennus" value="kansio"><span data-t="asetukset.tallennus_kansioon"></span></label>
-      <div class="kansiorivi"><code id="ulos-kansio"></code><button type="button" class="painike pieni toissijainen" id="valitse-kansio" data-t="asetukset.valitse_kansio"></button></div>
-    </fieldset>
-    <fieldset>
-      <legend data-t="asetukset.kieli"></legend>
-      <label class="radio"><input type="radio" name="kieli" value="auto"><span data-t="asetukset.kieli_auto"></span></label>
-      <label class="radio"><input type="radio" name="kieli" value="fi"><span>Suomi</span></label>
-      <label class="radio"><input type="radio" name="kieli" value="en"><span>English</span></label>
-    </fieldset>
-    <fieldset>
-      <legend data-t="katselu.otsikko"></legend>
-      <label class="radio"><input type="radio" name="katselu" value="oma"><span data-t="katselu.oma"></span></label>
-      <label class="radio"><input type="radio" name="katselu" value="rtx"><span data-t="katselu.rtx"></span></label>
-      <p class="selite" data-t="katselu.selite"></p>
-    </fieldset>
-    <fieldset>
-      <legend data-t="sulje.otsikko"></legend>
-      <label class="radio"><input type="radio" name="sulje" value="ilmaisin"><span data-t="sulje.ilmaisin"></span></label>
-      <label class="radio"><input type="radio" name="sulje" value="lopeta"><span data-t="sulje.lopeta"></span></label>
-    </fieldset>
-    <fieldset>
-      <legend data-t="puhelin.otsikko"></legend>
-      <label class="radio"><input type="radio" name="puhelin_korkeus" value="720"><span data-t="puhelin.720"></span></label>
-      <label class="radio"><input type="radio" name="puhelin_korkeus" value="1080"><span data-t="puhelin.1080"></span></label>
-    </fieldset>
-    <fieldset>
-      <legend data-t="os.otsikko"></legend>
-      <p class="selite" data-t="os.selite"></p>
-      <div class="linkki-rivi"><input type="text" id="os-avain" autocomplete="off" spellcheck="false" data-t-placeholder="os.avain_paikka">
-        <button type="button" class="painike pieni toissijainen" id="os-tallenna" data-t="os.tallenna"></button></div>
-      <p class="selite" id="os-tila"></p>
-    </fieldset>
-    <fieldset>
-      <legend data-t="tyokalut.otsikko"></legend>
-      <p class="selite" data-t="tyokalut.selite"></p>
-      <div id="tyokalut-sisalto" class="tyokalut-sisalto"></div>
-    </fieldset>
-    <details class="tietoja">
-      <summary data-t="asetukset.tietoja"></summary>
-      <div id="tietoja-sisalto"></div>
-    </details>
+    <div class="asetus-jako">
+      <nav class="asetus-valikko" id="asetus-valikko">
+        <button type="button" data-asetussivu="tallennus" data-t="asetukset.sivu_tallennus"></button>
+        <button type="button" data-asetussivu="katselu" data-t="asetukset.sivu_katselu"></button>
+        <button type="button" data-asetussivu="yleiset" data-t="asetukset.sivu_yleiset"></button>
+        <button type="button" data-asetussivu="tekstitykset" data-t="asetukset.sivu_tekstitykset"></button>
+        <button type="button" data-asetussivu="tyokalut" data-t="asetukset.sivu_tyokalut"></button>
+        <button type="button" data-asetussivu="tietoja" data-t="asetukset.tietoja"></button>
+      </nav>
+      <div class="dialogi-runko vierii" id="asetus-sivut">
+        <section data-sivu="tallennus">
+          <fieldset>
+            <legend data-t="asetukset.kohde"></legend>
+            <p class="selite" data-t="asetukset.kohde_selite"></p>
+            <div class="vaihtoehdot" id="kohde-vaihtoehdot"></div>
+          </fieldset>
+          <fieldset>
+            <legend data-t="asetukset.tallennus"></legend>
+            <label class="radio"><input type="radio" name="tallennus" value="viereen"><span data-t="asetukset.tallennus_viereen"></span></label>
+            <label class="radio"><input type="radio" name="tallennus" value="kansio"><span data-t="asetukset.tallennus_kansioon"></span></label>
+            <div class="kansiorivi"><span class="polku" id="ulos-kansio"></span><button type="button" class="painike pieni toissijainen" id="valitse-kansio" data-t="asetukset.valitse_kansio"></button></div>
+          </fieldset>
+          <fieldset>
+            <legend data-t="puhelin.otsikko"></legend>
+            <label class="radio"><input type="radio" name="puhelin_korkeus" value="720"><span data-t="puhelin.720"></span></label>
+            <label class="radio"><input type="radio" name="puhelin_korkeus" value="1080"><span data-t="puhelin.1080"></span></label>
+          </fieldset>
+        </section>
+        <section data-sivu="katselu" hidden>
+          <fieldset>
+            <legend data-t="katselu.otsikko"></legend>
+            <p class="selite" data-t="katselu.selite"></p>
+            <label class="radio"><input type="radio" name="katselu" value="oma"><span data-t="katselu.oma"></span></label>
+            <label class="radio"><input type="radio" name="katselu" value="rtx"><span data-t="katselu.rtx"></span></label>
+          </fieldset>
+        </section>
+        <section data-sivu="yleiset" hidden>
+          <fieldset>
+            <legend data-t="asetukset.kieli"></legend>
+            <label class="radio"><input type="radio" name="kieli" value="auto"><span data-t="asetukset.kieli_auto"></span></label>
+            <label class="radio"><input type="radio" name="kieli" value="fi"><span>Suomi</span></label>
+            <label class="radio"><input type="radio" name="kieli" value="en"><span>English</span></label>
+          </fieldset>
+          <fieldset>
+            <legend data-t="sulje.otsikko"></legend>
+            <label class="radio"><input type="radio" name="sulje" value="ilmaisin"><span data-t="sulje.ilmaisin"></span></label>
+            <label class="radio"><input type="radio" name="sulje" value="lopeta"><span data-t="sulje.lopeta"></span></label>
+          </fieldset>
+        </section>
+        <section data-sivu="tekstitykset" hidden>
+          <fieldset>
+            <legend data-t="os.otsikko"></legend>
+            <p class="selite" data-t="os.selite"></p>
+            <div class="kentta-rivi"><input type="text" id="os-avain" autocomplete="off" spellcheck="false" data-t-placeholder="os.avain_paikka">
+              <button type="button" class="painike toissijainen" id="os-tallenna" data-t="os.tallenna"></button></div>
+            <p class="selite" id="os-tila"></p>
+          </fieldset>
+        </section>
+        <section data-sivu="tyokalut" hidden>
+          <fieldset>
+            <legend data-t="tyokalut.otsikko"></legend>
+            <p class="selite" data-t="tyokalut.selite"></p>
+            <div id="tyokalut-sisalto" class="tyokalut-sisalto"></div>
+          </fieldset>
+        </section>
+        <section data-sivu="tietoja" hidden><div id="tietoja-sisalto" class="tietoja"></div></section>
+      </div>
+    </div>
     <div class="toiminnot">
       <button class="painike haamu" type="button" id="avaa-loki" data-t="yleinen.avaa_loki"></button>
       <button class="painike haamu" type="button" id="lopeta-ohjelma" data-t="yleinen.lopeta_ohjelma"></button>
+      <span class="vali"></span>
       <button class="painike ensisijainen" value="ok" data-t="yleinen.sulje"></button>
     </div>
   </form>
@@ -124,7 +168,9 @@
 <dialog id="levy" class="dialogi">
   <form method="dialog" class="dialogi-sisalto">
     <h2 data-t="levy.otsikko"></h2>
-    <div id="levy-sisalto" class="levy-sisalto"></div>
+    <div class="dialogi-runko vierii">
+      <div id="levy-sisalto" class="levy-sisalto"></div>
+    </div>
     <div class="toiminnot">
       <button class="painike haamu" value="peru" data-t="yleinen.peruuta"></button>
       <button class="painike toissijainen" type="button" id="levy-katso" data-t="levy.katso" disabled></button>
@@ -136,13 +182,15 @@
 <dialog id="linkki" class="dialogi">
   <form method="dialog" class="dialogi-sisalto">
     <h2 data-t="linkki.otsikko"></h2>
-    <p data-t="linkki.ohje"></p>
-    <div class="linkki-rivi">
-      <input type="url" id="linkki-osoite" autocomplete="off" spellcheck="false" data-t-placeholder="linkki.paikka">
-      <button class="painike toissijainen" type="button" id="linkki-hae" data-t="linkki.hae"></button>
+    <div class="dialogi-runko vierii">
+      <p data-t="linkki.ohje"></p>
+      <div class="kentta-rivi">
+        <input type="url" id="linkki-osoite" autocomplete="off" spellcheck="false" data-t-placeholder="linkki.paikka">
+        <button class="painike toissijainen" type="button" id="linkki-hae" data-t="linkki.hae"></button>
+      </div>
+      <div id="linkki-sisalto" class="levy-sisalto"></div>
+      <p class="linkki-oikeudet"><small data-t="linkki.oikeudet"></small></p>
     </div>
-    <div id="linkki-sisalto" class="levy-sisalto"></div>
-    <p class="linkki-oikeudet"><small data-t="linkki.oikeudet"></small></p>
     <div class="toiminnot">
       <button class="painike haamu" value="peru" data-t="yleinen.peruuta"></button>
       <button class="painike toissijainen" type="button" id="linkki-jonoon" data-t="linkki.jonoon" disabled></button>
@@ -154,14 +202,17 @@
 <dialog id="ajastus" class="dialogi">
   <form method="dialog" class="dialogi-sisalto">
     <h2 data-t="ajastus.otsikko"></h2>
-    <p data-t="ajastus.ohje"></p>
-    <label class="valinta"><input type="checkbox" id="ajastus-paalla"><span data-t="ajastus.paalla"></span></label>
-    <div class="ajastus-ajat">
-      <label><span data-t="ajastus.alku"></span> <input type="time" id="ajastus-alku" step="300"></label>
-      <label class="valinta"><input type="checkbox" id="ajastus-loppu-paalla"><span data-t="ajastus.loppu"></span></label>
-      <input type="time" id="ajastus-loppu" step="300">
+    <div class="dialogi-runko vierii">
+      <p data-t="ajastus.ohje"></p>
+      <label class="valinta"><input type="checkbox" id="ajastus-paalla"><span data-t="ajastus.paalla"></span></label>
+      <div class="ajastus-ajat">
+        <label for="ajastus-alku" data-t="ajastus.alku"></label>
+        <input type="time" id="ajastus-alku" step="300">
+        <label class="valinta"><input type="checkbox" id="ajastus-loppu-paalla"><span data-t="ajastus.loppu"></span></label>
+        <input type="time" id="ajastus-loppu" step="300">
+      </div>
+      <p class="selite" data-t="ajastus.selite"></p>
     </div>
-    <p class="selite" data-t="ajastus.selite"></p>
     <div class="toiminnot">
       <button class="painike haamu" value="peru" data-t="yleinen.peruuta"></button>
       <button class="painike ensisijainen" type="button" id="ajastus-tallenna" data-t="ajastus.tallenna"></button>
@@ -172,19 +223,21 @@
 <dialog id="tekstihaku" class="dialogi">
   <form method="dialog" class="dialogi-sisalto">
     <h2 data-t="th.otsikko"></h2>
-    <p data-t="th.ohje"></p>
-    <div class="linkki-rivi">
-      <input type="text" id="th-kysely" autocomplete="off" spellcheck="false" data-t-placeholder="th.paikka">
-      <input type="number" id="th-vuosi" min="1900" max="2100" class="th-vuosi" data-t-placeholder="th.vuosi">
-      <select id="th-kieli"><option value="fi">Suomi</option><option value="en">English</option><option value="sv">Svenska</option></select>
+    <div class="dialogi-runko vierii">
+      <p data-t="th.ohje"></p>
+      <div class="kentta-rivi">
+        <input type="text" id="th-kysely" autocomplete="off" spellcheck="false" data-t-placeholder="th.paikka">
+        <input type="number" id="th-vuosi" min="1900" max="2100" class="th-vuosi" data-t-placeholder="th.vuosi">
+        <select id="th-kieli"><option value="fi">Suomi</option><option value="en">English</option><option value="sv">Svenska</option></select>
+      </div>
+      <div class="th-napit">
+        <button class="painike toissijainen" type="button" id="th-selain" data-t="th.selain"></button>
+        <button class="painike toissijainen" type="button" id="th-tiedosto" data-t="th.tiedosto"></button>
+        <button class="painike toissijainen" type="button" id="th-hae" data-t="th.hae_api" hidden></button>
+      </div>
+      <div id="th-sisalto" class="th-sisalto"></div>
+      <p class="linkki-oikeudet"><small id="th-lahde"></small></p>
     </div>
-    <div class="th-napit">
-      <button class="painike toissijainen" type="button" id="th-selain" data-t="th.selain"></button>
-      <button class="painike toissijainen" type="button" id="th-tiedosto" data-t="th.tiedosto"></button>
-      <button class="painike toissijainen" type="button" id="th-hae" data-t="th.hae_api" hidden></button>
-    </div>
-    <div id="th-sisalto" class="th-sisalto"></div>
-    <p class="linkki-oikeudet"><small id="th-lahde"></small></p>
     <div class="toiminnot">
       <button class="painike haamu" value="peru" data-t="yleinen.peruuta"></button>
       <button class="painike ensisijainen" type="button" id="th-lisaa" data-t="th.lisaa" hidden disabled></button>
@@ -195,7 +248,9 @@
 <dialog id="paivitys" class="dialogi">
   <form method="dialog" class="dialogi-sisalto">
     <h2 id="paivitys-otsikko"></h2>
-    <div id="paivitys-sisalto" class="paivitys-sisalto"></div>
+    <div class="dialogi-runko vierii">
+      <div id="paivitys-sisalto" class="paivitys-sisalto"></div>
+    </div>
     <div class="toiminnot">
       <button class="painike haamu" value="ok" id="paivitys-myohemmin" data-t="paivitys.myohemmin"></button>
       <button class="painike ensisijainen" type="button" id="paivitys-aloita" data-t="paivitys.paivita"></button>
@@ -206,12 +261,14 @@
 <dialog id="liike" class="dialogi leveä">
   <form method="dialog" class="dialogi-sisalto">
     <h2 id="liike-otsikko"></h2>
-    <video id="liike-video" controls loop muted playsinline></video>
+    <div class="dialogi-runko vierii">
+      <video id="liike-video" controls loop muted playsinline></video>
+    </div>
     <div class="toiminnot"><button class="painike ensisijainen" value="ok" data-t="yleinen.sulje"></button></div>
   </form>
 </dialog>
 
-<div id="ilmoitus" class="ilmoitus" role="status" hidden></div>
+<div id="ilmoitus" class="ilmoitus" role="status" popover="manual"></div>
 
 <script src="/web/kaannokset.js"></script>
 <script src="/web/app.js"></script>

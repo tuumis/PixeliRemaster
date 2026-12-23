@@ -265,7 +265,12 @@ mp.add_timeout(90, function() mp.command("quit 3") end)
 
 KIELI3 = {"fi": "fin", "sv": "swe", "en": "eng", "no": "nor", "nb": "nor", "da": "dan", "de": "ger", "fr": "fre",
           "es": "spa", "it": "ita", "nl": "dut", "pt": "por", "pl": "pol", "ru": "rus", "et": "est", "hu": "hun",
-          "cs": "cze", "el": "gre", "tr": "tur", "is": "ice", "ja": "jpn", "zh": "chi", "ko": "kor"}
+          "cs": "cze", "el": "gre", "tr": "tur", "is": "ice", "ja": "jpn", "zh": "chi", "ko": "kor",
+          "hr": "hrv", "sl": "slv", "sk": "slo", "ro": "rum", "bg": "bul", "sr": "srp", "uk": "ukr", "lv": "lav",
+          "lt": "lit", "he": "heb", "iw": "heb", "ar": "ara", "hi": "hin", "th": "tha", "fa": "per", "vi": "vie",
+          "id": "ind", "in": "ind", "ms": "may", "ca": "cat", "eu": "baq", "gl": "glg", "ga": "gle", "cy": "wel",
+          "mt": "mlt", "mk": "mac", "sq": "alb", "bs": "bos", "la": "lat", "ka": "geo", "hy": "arm", "bn": "ben",
+          "ta": "tam", "te": "tel", "ur": "urd", "nn": "nno", "se": "sme", "lb": "ltz"}
 
 
 def _lua_jono(s):

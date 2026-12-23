@@ -1,3 +1,12 @@
+**Uutta 1.15.0:** Uudistettu käyttöliittymä. Säädöt ovat välilehdillä (Kuva, Ääni ja teksti, Tallennus), Käsittele-painike ja arvioitu kesto pysyvät aina näkyvissä, ja aikajana on videon omista kuvista tehty filminauha. Asetukset on jaettu ryhmiin.
+**New in 1.15.0:** Redesigned interface. Controls are in tabs (Picture, Audio and text, Saving), the Process button and estimated time always stay visible, and the timeline is a filmstrip made from the video's own frames. Settings are divided into groups.
+
+**Korjattu 1.15.0:** Vaakavieritys, ruudun yli menevät tekstit ja vierityskohdan hyppääminen alkuun valintaa muutettaessa. Lähteen laatu näkyy taas (tilalla oli kysymysmerkki). Epäonnistunut esikatselu kertoo syyn, esimerkiksi puuttuvan ulkoisen levyn.
+**Fixed in 1.15.0:** Horizontal scrolling, text running over its area and the scroll position jumping to the top when a choice changed. Source quality is shown again (it was a question mark). A failed preview now tells the reason, for example a missing external drive.
+
+**Uutta 1.15.0:** DVD-tekstityksistä muunnetaan tekstiksi oletuksena vain omat kielet (Windowsin kieli, englanti ja suomalaisessa koneessa ruotsi). Monikielisellä levyllä tämä säästää jopa kymmeniä minuutteja. Kaikki kielet voi valita Ääni ja teksti -välilehdeltä.
+**New in 1.15.0:** By default only your own languages are converted from DVD subtitles to text (the Windows language and English). On discs with many languages this can save tens of minutes. All languages can be chosen in the Audio and text tab.
+
 **Korjattu 1.14.4:** Aloitusnäkymä tuli joka käynnistyksessä, koska päivityksen jälkeinen itsetesti keskeytyi Terävin-asetuksen muistivirheeseen. Itsetesti valmistuu nyt aina, ja monikuvamallin muistinsäästö toimii oikein (uusi yritys vapauttaa edellisen yrityksen muistin).
 **Fixed in 1.14.4:** The startup screen appeared on every launch because the post-update self-test stopped on a memory error in the Sharpest preset. The self-test now always completes, and the multi-frame model's memory saving works correctly (a retry frees the previous attempt's memory).
 

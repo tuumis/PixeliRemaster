@@ -52,6 +52,7 @@ class Sovellus:
         self.avain = secrets.token_urlsafe(24)
         self.ikkuna = None          # olio: tila ("pywebview"/"selain"), valitse(kansio), nayta()
         self.kieli_jarjestelma = jarjestelman_kieli()
+        self.omat_kielet = m.omat_kielet()      # DVD-tekstitykset, jotka muunnetaan oletuksena tekstiksi
         self.portti = None
 
     def tila(self):
@@ -70,7 +71,7 @@ class Sovellus:
                 "ikkuna": self.ikkuna.tila if self.ikkuna else "selain",
                 "datakansio": str(m.DATA), "paivitys": paivitys.tila(), "soitin": soitin.tila(), "tyokalut": dict(tyokalut.TILA),
                 "makemkv": bool(levy.makemkvcon()), "aika_korjaus": m.aika_korjaus(),
-                "os_sisainen": bool(tekstihaku.sovellusavain({})), "aika": time.time()}
+                "os_sisainen": bool(tekstihaku.sovellusavain({})), "omat_kielet": self.omat_kielet, "aika": time.time()}
 
     # ------------------------------------------------------------ API
     def api(self, polku, d):

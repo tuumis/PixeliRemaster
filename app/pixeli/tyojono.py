@@ -545,9 +545,10 @@ class Jono:
             for k in ("vertailu", "puhelin"):      # jälkityöt valmiista videosta: tallennetaan vain valinta
                 if k in valinta:
                     v[k] = True if valinta[k] else None
-            for k in ("puhe", "ocr"):              # oletuksena päällä: tallennetaan vain poisvalinta
-                if k in valinta:
-                    v[k] = False if valinta[k] is False else None
+            if "puhe" in valinta:                  # oletuksena päällä: tallennetaan vain poisvalinta
+                v["puhe"] = False if valinta["puhe"] is False else None
+            if "ocr" in valinta:                   # oletus: omat kielet
+                v["ocr"] = valinta["ocr"] if valinta["ocr"] in (False, "kaikki") else None
             t["valinta"] = {k: x for k, x in v.items() if x is not None}
             if t.get("analyysi"):
                 vanha = (t.get("koe") or {}).get("tunniste")
@@ -1215,6 +1216,23 @@ class Jono:
             subprocess.run(["shutdown", "/s", "/t", "120", "/c", "PixeliRemaster: jono valmis"], creationflags=m.PIILOTA,
                            capture_output=True)
 
+    @staticmethod
+    def _esikatseluvirhe(t, e):
+        """Miksi esikatselu ei onnistunut: käyttöliittymä kertoo syyn ja mitä asialle voi tehdä."""
+        try:
+            if not Path(t["polku"]).exists():
+                return "lahde_puuttuu"
+        except OSError:
+            return "lahde_puuttuu"
+        s = str(e).lower()
+        if "mallin_lataus" in s:
+            return "mallin_lataus"
+        if "purku_epaonnistui" in s:
+            return "lahde_viallinen"
+        if "out of memory" in s:
+            return "muisti"
+        return None
+
     def _koe_saie(self):
         while not self._lopeta:
             tehtava = self._koe_q.get()
@@ -1262,7 +1280,7 @@ class Jono:
                                     "puuttuvat": [int(n) for n in tiedot.get("puuttuvat") or []],
                                     "mittaus": tiedot.get("mittaus"), "kuvaus": tiedot.get("kuvaus"),
                                     "oletukset": tiedot.get("oletukset"), "kohdat": tiedot.get("kohdat"),
-                                    "vaihtelee": tiedot.get("vaihtelee", False),
+                                    "vaihtelee": tiedot.get("vaihtelee", False), "filmi": tiedot.get("filmi"),
                                     "piirretty": tiedot.get("piirretty", False)}
                         # piirretty tunnistetaan vasta mittauksessa: suositus päivittyy (valinta säilyy)
                         if tiedot.get("piirretty") and an.get("tyyppi") != "hd":
@@ -1284,7 +1302,7 @@ class Jono:
                     try:
                         t = self._tyo(tid)
                         (t["koe"] if laji == "koe" else t["liike"]).update(
-                            {"tila": "virhe", "tieto": str(e)[-300:]})
+                            {"tila": "virhe", "tieto": str(e)[-300:], "virhe": self._esikatseluvirhe(t, e)})
                     except KeyError:
                         pass
             self._tallenna()
