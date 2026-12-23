@@ -17,10 +17,16 @@ jobs:
   # Testi-DVD (VIDEO_TS) DVD-levyn omaa lukua ja kopiointia varten: dvdauthor on vain Linuxissa
   testilevy:
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
       - name: Tee testi-DVD (3 nimikettä, 2 äänikieltä, luvut)
         run: |
-          sudo apt-get update -q && sudo apt-get install -y -q dvdauthor ffmpeg
+          # pakettipalvelin voi jumittua: aikakatkaisu ja uusi yritys
+          for i in 1 2 3; do
+            timeout 180 sudo apt-get -o Acquire::http::Timeout=20 -o Acquire::Retries=3 update -q &&
+              timeout 180 sudo apt-get -o Acquire::http::Timeout=20 -o Acquire::Retries=3 install -y -q dvdauthor ffmpeg && break
+          done
+          which dvdauthor ffmpeg
           mkdir -p levy && cd levy
           for x in "a 150" "b 125" "c 20"; do
             set -- $x
